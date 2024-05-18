@@ -1,8 +1,9 @@
-[gd_scene load_steps=9 format=3 uid="uid://dh5pcx212i8o7"]
+[gd_scene load_steps=10 format=3 uid="uid://dh5pcx212i8o7"]
 
 [ext_resource type="Texture2D" uid="uid://8kyguyoikwfx" path="res://assets/sprites/world_tileset.png" id="1_qt05a"]
 [ext_resource type="PackedScene" uid="uid://btsv461n5itvs" path="res://scenes/player.tscn" id="1_vterx"]
 [ext_resource type="PackedScene" uid="uid://dds5sbl3pb0nu" path="res://scenes/platform.tscn" id="3_xdyyr"]
+[ext_resource type="PackedScene" uid="uid://bdt28ma6ondf3" path="res://scenes/coin.tscn" id="4_mvje7"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_wyxvt"]
 texture = ExtResource("1_qt05a")
@@ -408,6 +409,21 @@ texture = ExtResource("1_qt05a")
 physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_wyxvt")
 
+[sub_resource type="Animation" id="Animation_h4lux"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(370, 69)]
+}
+
 [sub_resource type="Animation" id="Animation_7ahdi"]
 resource_name = "move"
 length = 1.5
@@ -423,21 +439,6 @@ tracks/0/keys = {
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [Vector2(370, 69), Vector2(495, 69)]
-}
-
-[sub_resource type="Animation" id="Animation_h4lux"]
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath(".:position")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(370, 69)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_lpxta"]
@@ -472,3 +473,15 @@ libraries = {
 "": SubResource("AnimationLibrary_lpxta")
 }
 autoplay = "move"
+
+[node name="Coin" parent="." instance=ExtResource("4_mvje7")]
+position = Vector2(72, 88)
+
+[node name="Coin2" parent="." instance=ExtResource("4_mvje7")]
+position = Vector2(216, 89)
+
+[node name="Coin3" parent="." instance=ExtResource("4_mvje7")]
+position = Vector2(200, -7)
+
+[node name="Coin4" parent="." instance=ExtResource("4_mvje7")]
+position = Vector2(407, 66)
